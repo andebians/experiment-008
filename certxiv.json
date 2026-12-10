@@ -17,6 +17,9 @@
     },
     {
       "run": "code/alltwo/pairing_check.py"
+    },
+    {
+      "run": "code/rev8/check_counterexamples.py"
     }
   ]
 }
