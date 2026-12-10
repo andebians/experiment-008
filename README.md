@@ -1,6 +1,6 @@
 # Rational Distances Between Two Planar Point Sets
 
-Standalone certXiv replay package for [Experiment 008, revision 7](https://math-experiments.bernhard.im/experiments/008/), dated 10 December 2026. The [paper](note.pdf) and its [LaTeX source](note.tex) are exact copies of the published revision.
+Standalone certXiv replay package for [Experiment 008, revision 7](https://math-experiments.bernhard.im/experiments/008/), dated 10 December 2026. The [paper](note.pdf) and its [LaTeX source](note.tex) give the certXiv submission edition of revision 7. The bibliography lists both the Zenodo record title and the deposited manuscript title for reference He1, and writes the name Erdős in Unicode in bibliography entries.
 
 Given a finite set of anchors in the plane, which points can be at rational distance from every anchor? For seven noncollinear anchors the note studies the remaining curves of bidegree (4,4). One type is excluded, one can contribute no real point outside the anchors, and the third requires the anchors to satisfy an explicit pairing condition. The classification for larger bidegrees with seven anchors remains open. The note distinguishes its unconditional results from bounds that assume conjectures or announced statements.
 
@@ -21,4 +21,4 @@ These checks reproduce exact calculations and examples. The general implication 
 
 ## Provenance
 
-The manuscript and Python sources were copied from [the pinned research repository](https://github.com/andebians/math-experiments/tree/e585e9859b379c5efebaed04952857eb24bafac3b2520c147ff9cccdc72db29d/experiments/008) and checked against its SHA256SUMS. That repository includes the research notes, audit, comparison with prior work, and Lean verification logs.
+The original manuscript and Python sources were copied from [the pinned research repository](https://github.com/andebians/math-experiments/tree/e585e9859b379c5efebaed04952857eb24bafac3b2520c147ff9cccdc72db29d/experiments/008) and checked against its SHA256SUMS. That repository includes the research notes, audit, comparison with prior work, and Lean verification logs.
