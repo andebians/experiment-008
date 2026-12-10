@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "run": "code/verify.py"
+    },
+    {
+      "run": "code/seven_anchors.py"
+    },
+    {
+      "run": "code/reduction/check_n1.py"
+    },
+    {
+      "run": "code/reduction/check_n2eval.py"
+    },
+    {
+      "run": "code/reduction/check_n2red.py"
+    },
+    {
+      "run": "code/alltwo/pairing_check.py"
+    }
+  ]
+}
