@@ -20,6 +20,9 @@
     },
     {
       "run": "code/rev8/check_counterexamples.py"
+    },
+    {
+      "run": "code/rev9/check_elliptic_biquartic.py"
     }
   ]
 }
