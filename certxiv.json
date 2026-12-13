@@ -23,6 +23,22 @@
     },
     {
       "run": "code/rev9/check_elliptic_biquartic.py"
+    },
+    {
+      "run": "code/rev10/check_typetwo_arith.py",
+      "timeout_seconds": 240
+    },
+    {
+      "run": "code/rev10/check_typetwo_subsets.py",
+      "timeout_seconds": 240
+    },
+    {
+      "run": "code/rev10/check_pairing44.py",
+      "timeout_seconds": 240
+    },
+    {
+      "run": "code/rev10/pairing_search.py",
+      "timeout_seconds": 240
     }
   ]
 }
