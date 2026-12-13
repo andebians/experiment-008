@@ -8,8 +8,8 @@ Given a finite set A of anchors in the plane, which points are at rational dista
 
 Section 11 distinguishes two kinds of results.
 
-- If two anchors have irrational squared distance, the common rational-distance set lies on a real conic or has at most four points. Theorem 11.10 gives a finiteness result off the adapted locus for seven or more anchors under this condition. Proposition 11.11 proves that Example 4.42 has no common rational-distance point.
-- The additional height and uniformity bounds depend on the specified results of the unrefereed OpenAI manuscripts on abc and Vojta's conjecture. The algorithm in Theorem 11.7 returns correct output whenever it terminates. Its termination guarantee is conditional.
+- If a finite set of anchors is not collinear and two anchors have irrational squared distance, the common rational-distance set lies on a real conic or has at most four points. Theorem 11.10 gives a finiteness result off the adapted locus for seven or more anchors under this condition. Proposition 11.11 proves that Example 4.42 has no common rational-distance point.
+- The additional height and uniformity bounds depend on the specified results of the unrefereed OpenAI manuscripts on abc and Vojta's conjecture. Every point returned by the procedure in Theorem 11.7 is valid. The guarantees of completeness and termination depend on additional assumptions.
 
 The four additional scripts check specific arithmetic and pairing computations. The final search uses a fixed seed and supplies experimental evidence only.
 
