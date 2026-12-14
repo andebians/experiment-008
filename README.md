@@ -1,10 +1,10 @@
 # Rational Distances Between Two Planar Point Sets
 
-This repository contains the manuscript and computational checks for [Experiment 008, revision 10](https://math-experiments.bernhard.im/experiments/008/), dated 12 December 2026. It is prepared for version 4 of [certxiv:2612.00060](https://certxiv.org/abs/certxiv:2612.00060). [Paper](note.pdf) · [LaTeX](note.tex). Earlier versions used revisions 7, 8 and 9 respectively (commits 8def55e, cc5c2f5 and 94bf455). AI systems generated the mathematics under human direction. Independent human review remains outstanding.
+This repository contains the manuscript and computational checks for [Experiment 008, revision 10](https://math-experiments.bernhard.im/experiments/008/), dated 12 December 2026. certXiv published revision 10 as [certxiv:2612.00060v4](https://certxiv.org/abs/certxiv:2612.00060v4) on 14 December 2026. [Paper](note.pdf) · [LaTeX](note.tex). Earlier versions used revisions 7, 8 and 9 respectively (commits 8def55e, cc5c2f5 and 94bf455). AI systems generated the mathematics under human direction. Independent human review remains outstanding.
 
 Given a finite set A of anchors in the plane, which points are at rational distance from every anchor? For at least eight anchors the note classifies the curves of geometric genus at most one on the distance surface: they lie over the lines and circles to which A is adapted. From this it derives unconditional finiteness on every real algebraic curve outside these lines and circles (with Faltings's theorem), and conditional statements under the Bombieri–Lang conjecture and under Lean statements announced without proof in December 2026, which are used only as hypotheses. For seven anchors it gives a partial result and an example, proposed by the AI review of version 2, which shows that the classification fails for some seven anchors, so that eight cannot be lowered. The note separates its unconditional results from those that assume conjectures or announced statements.
 
-## Changes proposed for version 4
+## Changes in version 4
 
 Section 11 distinguishes two kinds of results.
 
@@ -53,7 +53,7 @@ The two counterexamples are checked in exact arithmetic by `code/rev8/check_coun
 
 ## What the replay checks
 
-The intended certXiv tier is **TCB-2 (reproducible code)**. [certxiv.json](certxiv.json) lists twelve Python scripts that use only the standard library. Run them from the repository root.
+All 12 Python checks passed in the certXiv sandbox at commit [a469d7968a](https://github.com/andebians/experiment-008/tree/a469d7968a4d5ec283e4cfc3bcb61fbd97ce565b) (job `job-bbf50662d88a`), earning **TCB-2 (Reproducible Compute)**. The replay covers the computations only. [certxiv.json](certxiv.json) lists twelve Python scripts that use only the standard library. Run them from the repository root.
 
 | Command | Expected last line or result |
 | --- | --- |
