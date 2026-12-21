@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Numerical search for curves of bidegree (4,4) with multiplicities 3,1,2,...,2 (Subsection 4.2
-of the note, Proposition 4.14).  Standard library only.
+"""Numerical search for curves of bidegree (4,4) with multiplicities 3,1,2,...,2 (Section S3
+of the supplement, Proposition S3.3).  Standard library only.
 
-In the normal form a_T = 0, a_S = 1, a_{D*} = oo, Q_S = oo, R_S = i of Proposition 4.14 (a):
+In the normal form a_T = 0, a_S = 1, a_{D*} = oo, Q_S = oo, R_S = i of Proposition S3.3 (a):
     F_oo = (t^2 + eta_1 t + eta_0)(t - conj E_1)(t - conj E_2),
     F_0  = F_oo + kappa (t - E_2)(t - i)^2,      z = F_0 / F_oo,
 with unknowns u = (eta_1, eta_0, Re kappa, Im kappa, Re E_1, Im E_1, Re E_2, Im E_2).  In the
 code, A, B, P1, P2, beta, gamma, kap and W stand for F_0, F_oo, E_1, E_2, eta_1, eta_0, kappa
-and Wr of the note; in resid(), c is z(R).  The residuals are
+and Wr of the supplement; in resid(), c is z(R).  The residuals are
     (N1) the imaginary parts of the coefficients of t^0..t^4 of F_0(t)(t - conj E_1);
     (N2) for each root R of Wr = F_0' F_oo - F_0 F_oo' other than i (i is always a root, since
          F_0 - F_oo has a double root at i; the program discards the computed root nearest to

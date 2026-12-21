@@ -1,0 +1,15 @@
+[1] (N1) evaluated at E2 and at i
+PASS Xi(E2) = (E2 - conj E2) N_E2
+PASS Xi(i) = N_i = -P(i) N + 4 conj(kappa)(i - E1)(i - conj E2)
+[2] A(R) and B(R) of Lemma S4.3 under (N1)
+PASS B = P(i) conj(L)(conj R) D(R) - 4 (i - R)^2 (i - conj E2) conj(F_oo)(conj R)
+PASS conj(F_oo)(conj R) - conj(F0)(conj R) = -conj(kappa) conj(L)(conj R)
+PASS (conj R - E2)(E2 - conj E1) A = (conj R - E2)(E2 - conj R) L~ N_E2 + (E2 + i)^2 Z_A
+PASS N B = -L~ D(R) N_i - 4 (i - conj E2) Z_B
+PASS (E2 - E1)(E2 - conj R)^2 Z_B = (i - E1) D(R) Z_A + conj(F_oo)(conj R) Q(R)
+PASS Q involves only p, q, r, s, rho, sig (not P or kappa)
+[3] the excluded case E2 = i (r = 0, s = 1)
+PASS for E2 = i the polynomial Q vanishes identically
+[4] negative controls (each must fail to match)
+PASS perturbed A and perturbed Q are rejected, and Q does not vanish identically for E2 = 1 + i
+all checks passed (10/10)

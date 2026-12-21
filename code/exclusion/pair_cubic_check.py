@@ -1,5 +1,5 @@
 """Floating-point sanity checks of the relations on the cubic of pairs used in the proof of
-Theorem 4.22 (Subsection 4.4 of the note, added in revision 6).  They prove nothing; the proof does
+Theorem S5.2 (Section S5 of the supplement).  They prove nothing; the proof does
 not use them.  Python 3 standard library only; deterministic examples, no searches.  The program
 prints ALL AS PREDICTED and exits with status 0 if every check behaves as predicted, and exits with
 status 1 otherwise.
@@ -9,7 +9,7 @@ Points of P^2 = Sym^2 P^1: the pair {t,u} is the coefficient vector (1, -(t+u), 
 X, Y gives (q2, q1, q0).
 
 Checks, for a map z of degree four with simple ramification:
-  C1  the six residual pairs of the ramification points lie on a conic (by Lemma 4.21 they are
+  C1  the six residual pairs of the ramification points lie on a conic (by Lemma S5.1 they are
       the points {R_k,R_k} (+) e, and their sum is O);
   C2  control: five residual pairs and another point of E do not;
   C3  for each ramification point R_k: the nine points {T_b,T_c}, {R_k,R_k} and the residual
@@ -194,7 +194,7 @@ def run(label, M, Ts, Ds, Bs, crit=None):
 
 
 # ---------------------------------------------------------------------------------------------
-# (N) the normal form of Proposition 4.14 with an actual solution of (N1)
+# (N) the normal form of Proposition S3.3 with an actual solution of (N1)
 from fractions import Fraction as Fr
 from itertools import permutations
 
@@ -210,7 +210,7 @@ def qp_mul(a, b):
     return r
 
 def kc_matrix(p, q, r, s):
-    """(K | c) of Lemma 4.15(a); entries are polynomials in q (lists, low degree first)"""
+    """(K | c) of Lemma S4.1(a); entries are polynomials in q (lists, low degree first)"""
     c = lambda x: [Fr(x)]
     Q = [Fr(0), Fr(1)]
     lin = lambda a0, a1: [Fr(a0), Fr(a1)]                      # a0 + a1*q

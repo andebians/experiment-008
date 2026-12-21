@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-check_n2eval.py -- exact checks for Lemma 4.17 ((N2) in evaluated form) of the note
-(Subsection 4.3, added in revision 5).  Python 3 standard library only; exact arithmetic over Q.
+check_n2eval.py -- exact checks for Lemma S4.3 ((N2) in evaluated form) of the supplement
+(Section S4).  Python 3 standard library only; exact arithmetic over Q.
 
-Notation of the note: E1 = p + i q, E2 = r + i s, R = rho + i sig, P = t^2 + h1 t + h0,
+Notation of the supplement: E1 = p + i q, E2 = r + i s, R = rho + i sig, P = t^2 + h1 t + h0,
 F_oo = P (t - conj E1)(t - conj E2), L = (t - E2)(t - i)^2; lambda = k1 + i k2 is a free complex
 variable in [1].  In [2] and [3], H = Im[(t - conj R)^2 (F_oo + lambda L)] with
 lambda = -F_oo(R)/L(R); to avoid the division, the polynomial
 G = (t - conj R)^2 (F_oo(t) L(R) - F_oo(R) L(t)) = L(R) (t - conj R)^2 (F_oo + lambda L) is used, so
 that G(x) conj(L(R)) - conj(G)(x) L(R) = L(R) conj(L(R)) 2i H(x) for every complex x
-(conj(L(R)) = conj(L)(conj R)).  A(R) and B(R) are the polynomials of Lemma 4.17(iv), written in
-calligraphic letters in the note.  Every check is an identity of polynomials in the real
+(conj(L(R)) = conj(L)(conj R)).  A(R) and B(R) are the polynomials of Lemma S4.3(iv), written in
+calligraphic letters in the supplement.  Every check is an identity of polynomials in the real
 variables; no hypothesis is used.
 
 Usage: python3 check_n2eval.py
@@ -67,7 +67,7 @@ P = add(add(mul(t, t), mul(h1, t)), h0)
 Finf = cprod(creal(P), lin(cconj(E1)), lin(cconj(E2)))
 L = cprod(lin(E2), lin(I), lin(I))
 
-print('[1] Lemma 4.17(iii): the linear system in (eta_1, eta_0, lambda)')
+print('[1] Lemma S4.3(iii): the linear system in (eta_1, eta_0, lambda)')
 sq = cprod(lin(Rb), lin(Rb))
 dR = cprod(sq, lin(cconj(E1)), lin(cconj(E2)))[1]        # d_R = Im[(t - conj R)^2 (t - conj E1)(t - conj E2)]
 MRL = cmul(sq, L)                                         # (t - conj R)^2 L
@@ -82,7 +82,7 @@ check('(t - conj R)^2 L is monic of degree 5; d_R has degree 3 with t^3-coeffici
 check('the system has degree <= 5 in t, and its t^5-equation is Im(lambda) + 2 sig + q + s = 0',
       deg_in(SYS, IT) <= 5 and sub(coeff_in(SYS, IT, 5), add(add(add(k2, smul(2, sig)), q), s)) == {})
 
-print('[2] Lemma 4.17(iv): the values of 2i H at E2 and at i')
+print('[2] Lemma S4.3(iv): the values of 2i H at E2 and at i')
 LR, FR = ceval_t(L, R), ceval_t(Finf, R)
 LbRb = cconj(LR)                                          # conj(L)(conj R)
 G = cmul(sq, csub(cmul(Finf, LR), cmul(FR, L)))           # L(R) (t - conj R)^2 (F_oo + lambda L)

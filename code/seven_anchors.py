@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-seven_anchors.py -- exact checks for Section 4.1 of the note (seven anchors, added in revision 3).
+seven_anchors.py -- exact checks for Section S2 of the supplement (seven anchors).
 Python standard library only (fractions, integers).  Nothing is floating point.
 
-  [1] Proposition 4.8(i),(ii), numerical part: all integer data allowed by Lemma 4.1(i)
-      (4 g_C + |Sigma| <= 4) and the inequalities of Lemmas 4.3 and 4.4 for n = 7, that is
+  [1] Proposition S2.1(i),(ii), numerical part: all integer data allowed by Lemma 3.1(i)
+      (4 g_C + |Sigma| <= 4) and the inequalities of Lemmas 3.3 and 3.4 for n = 7, that is
           s = sum mu_i >= 4 d_z + eps,  s >= 4 d_w + eps,  sum mu_i (mu_i - 1) <= 2 (d_z - 1)(d_w - 1) - 2 g_C,
       with eps = 4 - 4 g_C - |Sigma| and eight indices (seven anchors and infinity), are
       enumerated for d_z, d_w <= DMAX (default 12).  Checked: if max(d_z, d_w) >= 3 then
       d_z = d_w = d, eps = 0, s = 4 d, and the multiplicities are of the types listed in
-      Proposition 4.8(ii); every listed type occurs.  The data with max(d_z, d_w) <= 2 that pass
-      the inequalities are printed: bidegrees (2, 1), (1, 2) and (2, 2) are excluded in the note
+      Proposition S2.1(ii); every listed type occurs.  The data with max(d_z, d_w) <= 2 that pass
+      the inequalities are printed: bidegrees (2, 1), (1, 2) and (2, 2) are excluded in the paper
       by a count of fibres, not by these inequalities.  (The Lean module
       CrossDist/SevenAnchors.lean proves, from the fields of FibreData and the hypothesis
       4 g_C + |Sigma| <= 4, neither of which is derived in Lean, that the bidegree is (1, 1) or
       (d, d) with d >= 3, and for (d, d) with d >= 3 that eps = 0 and s = 4 d, with the
       multiplicities for odd d; the two types for even d are not formalised (row 3 of Table 2
-      of the note).  This program checks the arithmetic only for d_z, d_w <= DMAX.)
-  [2] The example after Lemma 4.9: phi(t) = t + A/(t - i) + B/(t - i)^2 with A = -12 - 4 sqrt3,
+      of the supplement).  This program checks the arithmetic only for d_z, d_w <= DMAX.)
+  [2] The example after Lemma S2.2: phi(t) = t + A/(t - i) + B/(t - i)^2 with A = -12 - 4 sqrt3,
       B = -(16 + 8 sqrt3) i.  Exact arithmetic in Q(r)(i), r^4 = 12 (r = sqrt(2 sqrt3),
       sqrt3 = r^2 / 2).  Checked: the three roots v of v^3 - A v - 2 B are (2 + 2 sqrt3) i and
       -(1 + sqrt3) i +- r; with xi = -B / v^2 the points Q = i + xi are 0 and -+(1 + sqrt3) r / 2,
@@ -63,7 +63,7 @@ def bounded_partitions(total, parts, maxpart, budget):
 
 
 def listed_types(d):
-    """The multiplicity types of Proposition 4.8(ii) for bidegree (d, d), d >= 3, as a set of
+    """The multiplicity types of Proposition S2.1(ii) for bidegree (d, d), d >= 3, as a set of
     (g_C, |Sigma|, sorted mu)."""
     out = set()
     if d % 2 == 1:
@@ -78,7 +78,7 @@ def listed_types(d):
 
 
 def part1(dmax):
-    print('[1] Proposition 4.8(i),(ii): exhaustive check of the inequalities for d_z, d_w <= %d'
+    print('[1] Proposition S2.1(i),(ii): exhaustive check of the inequalities for d_z, d_w <= %d'
           % dmax)
     small = []
     found = {}
@@ -110,10 +110,10 @@ def part1(dmax):
     for d in range(3, dmax + 1):
         check(found.get(d, set()) == listed_types(d),
               'the listed types for d=%d do not all occur: %s' % (d, found.get(d)))
-    print('    every datum with max(d_z, d_w) >= 3 is of a type of Proposition 4.8(ii), and every')
+    print('    every datum with max(d_z, d_w) >= 3 is of a type of Proposition S2.1(ii), and every')
     print('    such type occurs (d = 3..%d)' % dmax)
-    print('    data with max(d_z, d_w) <= 2 that satisfy the inequalities (excluded in the note')
-    print('    for (2,1), (1,2), (2,2) by the count of fibres in the proof of Proposition 4.8(i)):')
+    print('    data with max(d_z, d_w) <= 2 that satisfy the inequalities (excluded in the paper')
+    print('    for (2,1), (1,2), (2,2) by the count of fibres in the proof of Proposition S2.1(i)):')
     seen = set()
     for dz, dw, g, sig, mu in small:
         key = (dz, dw)
@@ -186,7 +186,7 @@ I = (ZERO, q(1))
 
 
 def part2():
-    print('[2] the example after Lemma 4.9, exact arithmetic in Q(r)(i), r^4 = 12')
+    print('[2] the example after Lemma S2.2, exact arithmetic in Q(r)(i), r^4 = 12')
     one = q(1)
     A = cq(qadd(q(-12), qmul(q(-4), SQRT3)))                 # -12 - 4 sqrt3
     B = iq(qneg(qadd(q(16), qmul(q(8), SQRT3))))             # -(16 + 8 sqrt3) i

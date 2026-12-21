@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact check of a curve of type II for seven anchors (revision 9 of the note).
+"""Exact check of the curve in Example 4.1 of the paper (seven anchors, genus one).
 
-The curve, found by the AI review of version 2 of the note on certXiv, is
+The curve, proposed by an automated review of an earlier version, is
     C:  F(z, w) = z^4 + w^4 + g(zw) = 0  in P^1 x P^1,
     g(t) = sqrt3 (t^4 - 1) - 4 sqrt2 (t^3 - t),   T = (sqrt6 + sqrt2)/2,  U = 1/T = (sqrt6 - sqrt2)/2,
 with the eight marks (a, conj(a)), where a runs over the roots of (a^4 - T^2)(a^4 + U^2).
@@ -23,7 +23,7 @@ in floating point and is marked as such.
       with q squarefree of degree 4.
   E6  The (2,2)-forms vanishing at the eight marks form a space of dimension one, spanned by
       (zw - T)(zw - U) = (zw)^2 - sqrt6 zw + 1.
-  E8  The identities used in the proof by hand in the note: g'(T) = -4T, g''(T) = 12,
+  E8  The identities used in the proof by hand in the paper: g'(T) = -4T, g''(T) = 12,
       g'(U) = 4U, g''(U) = -12; the gradient of F vanishes at the marks and the Hessian
       determinants there are 512 T^2 and 512 U^2; g + 2t^2 = (t - T)^2 (sqrt3 t^2 + 2U t + 3 - 2 sqrt3)
       and g - 2t^2 = (t - U)^2 (sqrt3 t^2 - 2T t - 3 - 2 sqrt3), with quadratic factors of
@@ -386,7 +386,7 @@ def main():
     check("E6 it is spanned by (zw)^2 - sqrt6 zw + 1 = (zw - T)(zw - U)",
           all(dot(row, sol) == ZERO for row in rows))
 
-    # E8: the identities used in the proof by hand in the note
+    # E8: the identities used in the proof by hand in the paper
     g1, g2 = pderiv(g), pderiv(pderiv(g))
     check("E8 g'(T) = -4T, g''(T) = 12, g'(U) = 4U, g''(U) = -12",
           peval(g1, T) == kneg(kmul(K(4), T)) and peval(g2, T) == K(12)

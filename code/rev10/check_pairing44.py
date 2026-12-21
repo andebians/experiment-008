@@ -1,5 +1,7 @@
 """For anchors in pairing position with Gaussian-rational coordinates, find all (4,4) forms F(z,w)
 singular at the eight marked points (a_k, conj a_k) and (inf, inf).  Exact arithmetic over Q(i)."""
+if not __debug__:
+    raise SystemExit("run without -O: this program uses assert statements")
 from fractions import Fraction as Fr
 class G:
     __slots__=("r","i")
@@ -67,8 +69,8 @@ def through22(anchors):
     return [dict(zip(idx2,v)) for v in K]
 if __name__=="__main__":
     configs={
-     "Ex4.28 (symmetric)":[G(0),G(2),G(Fr(1,2)),G(3),G(Fr(1,3)),G(0,1),G(0,-1)],
-     "Ex4.28 (second)":[G(0),G(2),G(Fr(1,2)),G(1,2),G(1,-2)/5,G(-1,3),G(-1,-3)/10],
+     "pairing example (symmetric)":[G(0),G(2),G(Fr(1,2)),G(3),G(Fr(1,3)),G(0,1),G(0,-1)],
+     "pairing example (second)":[G(0),G(2),G(Fr(1,2)),G(1,2),G(1,-2)/5,G(-1,3),G(-1,-3)/10],
     }
     for name,anc in configs.items():
         K=kernel(conds(anc),25)
@@ -80,5 +82,5 @@ if __name__=="__main__":
             same=all((q2.get(idx[t],G(0))-lam*v[t])==G(0) for t in range(25))
             print("   the unique form is a scalar multiple of Q^2:",same)
             assert same
-        assert (len(K),len(Q)) == {"Ex4.28 (symmetric)":(4,2),"Ex4.28 (second)":(1,1)}[name]
+        assert (len(K),len(Q)) == {"pairing example (symmetric)":(4,2),"pairing example (second)":(1,1)}[name]
     print("OK: pairing checks match")

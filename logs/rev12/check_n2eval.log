@@ -1,0 +1,11 @@
+[1] Lemma S4.3(iii): the linear system in (eta_1, eta_0, lambda)
+PASS Im[(t - conj R)^2 (F_oo + lambda L)] = P d_R + Im(lambda (t - conj R)^2 L)
+PASS (t - conj R)^2 L is monic of degree 5; d_R has degree 3 with t^3-coefficient 2 sig + q + s
+PASS the system has degree <= 5 in t, and its t^5-equation is Im(lambda) + 2 sig + q + s = 0
+[2] Lemma S4.3(iv): the values of 2i H at E2 and at i
+PASS L(R) conj(L)(conj R) 2i H(E2) = L(R) (E2 - conj E2)(E2 - conj R) A(R)
+PASS L(R) conj(L)(conj R) 2i H(i) = L(R) B(R)
+PASS 2i H(R) = 0 for lambda = -F_oo(R)/L(R) (in the form G(R) conj(L)(conj R) - conj(G)(R) L(R) = 0)
+[3] negative control (must fail to match)
+PASS A(R) with (conj R - conj E1) in place of (conj R - E1) is rejected
+all checks passed (7/7)

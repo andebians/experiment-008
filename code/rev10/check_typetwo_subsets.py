@@ -1,3 +1,5 @@
+if not __debug__:
+    raise SystemExit("run without -O: this program uses assert statements")
 import sys, itertools; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from nf import El, E, J, rank
 from fractions import Fraction as Fr

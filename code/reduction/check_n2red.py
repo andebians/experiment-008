@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-check_n2red.py -- exact checks for Lemma 4.18 ((N2) under (N1)) of the note (Subsection 4.3, added
-in revision 5): the conditions A(R) = 0, B(R) = 0 of Lemma 4.17 once (N1) holds.  A(R), B(R)
-and the subscripts of Z_A, Z_B are written in calligraphic letters in the note, and Xi is the
+check_n2red.py -- exact checks for Lemma S4.4 ((N2) under (N1)) of the supplement (Section S4): the conditions A(R) = 0, B(R) = 0 of Lemma S4.3 once (N1) holds.  A(R), B(R)
+and the subscripts of Z_A, Z_B are written in calligraphic letters in the supplement, and Xi is the
 polynomial written with the Greek capital Xi there.  Python 3 standard library only; exact
 arithmetic over Q.
 
@@ -89,7 +88,7 @@ N1i = cadd(csub(ZERO, cmul(Pz(I), Nn)), sm(4, m(Kb, csub(I, E1), csub(I, E2b))))
 check('Xi(E2) = (E2 - conj E2) N_E2', csub(Xi(E2), cmul(csub(E2, E2b), N1E2)) == ZERO)
 check('Xi(i) = N_i = -P(i) N + 4 conj(kappa)(i - E1)(i - conj E2)', csub(Xi(I), N1i) == ZERO)
 
-print('[2] A(R) and B(R) of Lemma 4.17 under (N1)')
+print('[2] A(R) and B(R) of Lemma S4.3 under (N1)')
 A = csub(m(csub(E2, Rb), csub(E2, E1b), csub(Rb, E2b), cadd(Rb, I), cadd(Rb, I), Pz(E2)),
          m(csub(E2, R), csub(E2, R), cadd(E2, I), cadd(E2, I), csub(Rb, E1), Pz(Rb)))
 D = csub(m(csub(I, Rb), csub(I, Rb), csub(I, E1b), csub(I, E2b)),

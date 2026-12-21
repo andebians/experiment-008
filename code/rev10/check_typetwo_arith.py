@@ -1,3 +1,5 @@
+if not __debug__:
+    raise SystemExit("run without -O: this program uses assert statements")
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from nf import El, E, J, numeric, rank
 from fractions import Fraction as Fr
@@ -45,5 +47,5 @@ rk = rank(coef); rka = rank(rows)
 print("rational-structure system: unknowns 16, rank", rk, "augmented rank", rka)
 print("dimension of the Q-affine set Lambda_A:", ("empty" if rka > rk else 16 - rk))
 
-assert len(irr) == 21 and rk == 16 and rka == 17, "Ex 4.42 arithmetic check changed"
-print("OK: B(A) is empty for the Example 4.42 configuration")
+assert len(irr) == 21 and rk == 16 and rka == 17, "arithmetic of the seven-anchor example changed"
+print("OK: B(A) is empty for the seven anchors of the sharpness example")

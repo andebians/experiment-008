@@ -39,6 +39,10 @@
     {
       "run": "code/rev10/pairing_search.py",
       "timeout_seconds": 240
+    },
+    {
+      "run": "code/rev12/check_conic_and_midpoint.py",
+      "timeout_seconds": 240
     }
   ]
 }

@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
 """
-verify.py -- exact checks for the note "Rational distances between two planar point sets".
-Python standard library only (fractions).  Every check is exact; nothing is floating point.
+verify.py -- exact checks for the paper "Rational distances between two planar point sets"
+(revision 12) and for its supplement.  Python standard library only; all arithmetic is exact.
+Results are named, not numbered.  A check on random or listed examples is a test of a formula
+and not a proof; every printed line states the range that was tested.
 
   [1] the identity (x-a)^2+(y-b)^2 = (z-alpha)(w-conj(alpha)) and the trilateration formulas
-      (Section 3)
-  [2] the divisor of f_i on a line or circle: zeros at the anchor and at its mirror image
-      (Lemma 4.6), on random exact examples, and the resulting sets of odd points
-      (Proposition 4.7)
-  [3] Example 7.2: two infinite sets on a circle with all cross distances rational and no
-      rational distance inside either set; the product rule of Proposition 7.1
-  [4] Example 7.3: three collinear anchors and infinitely many points of a perpendicular line at
-      rational distance from all three (duplication formula, exact identities)
-  [5] Example 7.4: a line with four exceptional points; 24 rational points on the curve of
-      genus one s^2 = xi^2 + 49, t^2 = xi^2 + 576 (more than the 16 allowed for a torsion group
-      by Mazur's theorem, which is quoted, not checked)
-  [6] Example 7.5: a circle with its centre and a pair of inverse points; the quartic
+  [2] the divisor of f_i on a line or circle: zeros at the anchor and at its mirror image, and
+      the resulting sets of odd points, on random exact examples
+  [3] two infinite sets on a circle with all cross distances rational and no rational distance
+      inside either set; the product rule from Ptolemy's theorem (finite samples)
+  [4] three collinear anchors and points of a perpendicular line at rational distance from all
+      three (duplication formula; the polynomial identity is checked on a large enough grid)
+  [5] a line with four exceptional points; 24 rational points on the curve of genus one
+      s^2 = xi^2 + 49, t^2 = xi^2 + 576 (more than the 16 allowed for a torsion group by Mazur's
+      theorem, which is quoted, not checked)
+  [6] a circle with its centre and a pair of inverse points; the quartic
       Y^2 = 25 tau^4 + 274 tau^2 + 25 and 38 rational points on it
-  [7] the numerical inequalities of Sections 4 and 5 on small cases (the general statements
-      are proved in the Lean file CrossDist/Counting.lean), the case distinction in the proof
-      of Proposition 5.2, and the seven collinear anchors of Remark 5.4
-  [8] the incidence bound |G(A)| <= 4 for eight points (exhaustive over incidence patterns);
-      this was Lemma 6.1 of revisions 1 and 2 and is superseded by [10]
-  [9] Section 10 (revision 2): the polynomial H of Proposition 10.2, which certifies the size
-      condition for the coordinate r_i, and the sum of the absolute values of its coefficients;
+  [7] numerical inequalities of the two classification proofs on finite ranges; the case
+      distinction for branches in the collinear case (m, c <= 24); the example of seven
+      collinear anchors.  The general inequalities are proved in the text.
+  [8] two incidence statements for eight points (exhaustive)
+  [9] supplement: the polynomial H that certifies the size condition for the coordinate r_i, and
       the relation between the forms dz^dw and dx^dy
- [10] Lemma 6.1 in the form of revision 3 (|G(A)| <= 2 for |A| >= 8, with the description of
-      the possible pairs): the two examples of Remark 6.2, and an exhaustive computation of
-      G(A) for all 8-point subsets of a symmetric set of 13 lattice points and for families of
-      sets built to be adapted to two curves.  The lemma itself is proved in the Lean file
-      CrossDist/AdaptedCount.lean; this is a check of the statement on examples.
+ [10] |G(A)| <= 2 for |A| >= 8, with the description of the possible pairs: two examples, an
+      exhaustive computation of G(A) for all 8-point subsets of a symmetric set of 13 lattice
+      points, and families of sets built to be adapted to two curves
 """
 import itertools
 import random
@@ -315,7 +311,7 @@ def check_2():
             extra.append(c)
         anchors = on + off + [x for x in extra if x != INF]
         odd = odd_points(M, e, anchors)
-        # prediction of Proposition 4.7
+        # prediction of the proposition on lines and circles
         offs = [a for a in anchors if M(a) != a.conj()]
         if kind == "line":
             pred = set()
@@ -359,7 +355,7 @@ def conic_points(count, D, which):
 
 
 def circle_family(D, NA, NB):
-    """Example 7.2 for the squarefree integer D > 1: points of the circle |zeta| = 1/2.
+    """Example (two infinite sets on a circle) for the squarefree integer D > 1: points of the circle |zeta| = 1/2.
     A: zeta = u^2/2, u = sqrt(D) x + i y, D x^2 + y^2 = 1;  B: zeta = v^2/2, v = p + i sqrt(D) q,
     p^2 + D q^2 = 1.  A point is stored as (real part in Q, imaginary part in Q(sqrt D), data)."""
     A, B = [], []
@@ -378,7 +374,7 @@ def d2(P, Q):
 
 
 def check_3():
-    print("[3] Example 7.2 (two sets on the circle of radius 1/2) and Proposition 7.1")
+    print("[3] two infinite sets on the circle of radius 1/2, and the product rule")
     for D, NA, NB in ((2, 40, 40), (3, 12, 12), (5, 12, 12), (6, 12, 12), (7, 12, 12)):
         A, B = circle_family(D, NA, NB)
         on_circle = all((P[1] * P[1] + P[0] * P[0]) == Fr(1, 4) for P in A + B)
@@ -408,12 +404,12 @@ def check_3():
               "products |aa'||bb'| rational" % (D, len(A), len(B), len(A) * len(B)),
               on_circle and distinct and cross and inner and prod)
     A, B = circle_family(2, 2, 2)
-    # the points displayed in the note
+    # the points displayed in the paper
     x, y = Fr(2, 3), Fr(1, 3)
     a = ((2 * x * x - y * y) / 2, Q2(0, x * y, 2))
     p, q = Fr(1, 3), Fr(2, 3)
     b = ((p * p - 2 * q * q) / 2, Q2(0, p * q, 2))
-    check("the pair displayed in the note: a = (7/18, 2 sqrt2/9), b = (-7/18, 2 sqrt2/9), |ab| = 7/9",
+    check("the pair displayed in the paper: a = (7/18, 2 sqrt2/9), b = (-7/18, 2 sqrt2/9), |ab| = 7/9",
           a[0] == Fr(7, 18) and a[1] == Q2(0, Fr(2, 9), 2) and b[0] == Fr(-7, 18)
           and b[1] == Q2(0, Fr(2, 9), 2) and rat_sqrt(d2(a, b).a) == Fr(7, 9))
 
@@ -433,7 +429,7 @@ def v2(q):
 
 
 def check_4():
-    print("[4] Example 7.3 (three collinear anchors, points on a perpendicular line)")
+    print("[4] anchors on a line (three collinear anchors, points on a perpendicular line)")
     # anchors (0,1), (0,5), (0,7); the point (xi, 0) has squared distances xi^2 + 1, xi^2 + 25,
     # xi^2 + 49.  With N = 24: we need rationals s, x, t with x^2 - s^2 = N = t^2 - x^2; then
     # xi^2 = s^2 - 1.
@@ -468,14 +464,14 @@ def check_4():
     check("2-adic valuations of x along the orbit: %s (strictly decreasing, so the solutions "
           "are pairwise different)" % vals, all(vals[i] > vals[i + 1] for i in range(len(vals) - 1)))
     # |s| >= 1 is needed for a real point (xi^2 = s^2 - 1).  It fails for some members of the
-    # orbit; the note uses: if |s| < 1, then the next solution has |s'| > 1151/70.
+    # orbit; the paper uses: if |s| < 1, then the next solution has |s'| > 1151/70.
     small = [i for i, (s_, _, _) in enumerate(sols) if abs(s_) < 1]
     ok = (len(small) > 0 and small[-1] + 1 < len(sols)
           and all(abs(sols[i + 1][0]) > Fr(1151, 70) for i in small))
     check("|s| < 1 occurs in the orbit (after %s duplications) and is followed by "
-          "|s'| > 1151/70, as claimed in the note" % ", ".join(str(i) for i in small), ok)
+          "|s'| > 1151/70, as claimed in the paper" % ", ".join(str(i) for i in small), ok)
     # if |s| < 1 then the next |s'| = (2 N^2 - s^4)/(2 |s| x t) > (2*576 - 1)/(2*5*7) > 1
-    check("bound used in the note: (2*24^2 - 1)/(2*5*7) = 1151/70 > 1", Fr(2 * 576 - 1, 70) > 1)
+    check("bound used in the paper: (2*24^2 - 1)/(2*5*7) = 1151/70 > 1", Fr(2 * 576 - 1, 70) > 1)
     s_, x, t = sols[1]
     u = s_ * s_ - 1
     ok = (u == Fr(1319901, 4900) and rat_sqrt(u) is None and u > 0
@@ -486,7 +482,7 @@ def check_4():
 
 # ---------------------------------------------------------------- [5]
 def check_5():
-    print("[5] Example 7.4 (a line with four exceptional points)")
+    print("[5] a line with four exceptional points")
     # anchors (0, +-p), (0, +-q) and points (x, 0) with x^2+p^2 and x^2+q^2 rational squares
     found = {}
     for p, q in ((Fr(8), Fr(15)), (Fr(3), Fr(4)), (Fr(5), Fr(12)), (Fr(7), Fr(24)), (Fr(9), Fr(40)),
@@ -537,7 +533,7 @@ def check_5():
 
 # ---------------------------------------------------------------- [6]
 def check_6():
-    print("[6] Example 7.5 (a circle with its centre and two inverse points)")
+    print("[6] a circle with its centre and two inverse points")
     # unit circle, points e^{i theta} with u = tan(theta/4) rational; extra points 0, t, 1/t.
     # |e^{i theta} - t|^2 = 1 - 2 t cos(theta) + t^2 and |e^{i theta} - 1/t| = |e^{i theta} - t|/t.
     best = None
@@ -569,7 +565,7 @@ def check_6():
              for P, Q in itertools.combinations(S, 2))
     check("a rational distance set with %d points on the unit circle and the 3 points 0, %s, %s "
           "off it" % (len(pts), t, 1 / t), on and ok and len(pts) >= 3)
-    # the quartic of the note for t = 7/2:
+    # the quartic of the paper for t = 7/2:
     # (1+tau^2)^2 |e^{i theta} - t|^2 = (1-t)^2 (1+tau^2)^2 + 16 t tau^2,  theta = 4 arctan(tau)
     t0 = Fr(7, 2)
     ident = True
@@ -604,7 +600,7 @@ def check_6():
 
 # ---------------------------------------------------------------- [7]
 def check_7():
-    print("[7] numerical inequalities of Sections 4 and 5 (small cases; proved in Lean in general)")
+    print("[7] numerical inequalities of the two classification proofs, on the finite ranges printed below")
     # crude bound: nine non-negative integers m_i <= d with sum >= 5d and sum m_i(m_i-1) <= 2(d-1)^2
     # force d <= 2.  Exhaustive for d <= 6 over multisets.
     bad = []
@@ -620,18 +616,22 @@ def check_7():
     check("the crude bound alone does not exclude d = 2 (e.g. multiplicities %s)" %
           (next(m for d, m in ex if d == 2),), any(d == 2 for d, m in ex))
     ok = all((2 + 2 * g) + s + (1 - g) < 9 for g in (0, 1) for s in range(0, 5) if 4 * g + s <= 4)
-    check("fibre count for degree two: (2+2g) + s + (1-g) < 9 whenever 4g + s <= 4", ok)
+    check("fibre count for degree two: (2+2g) + s + (1-g) < 9 for the six pairs of integers g, s >= 0 "
+          "with 4g + s <= 4", ok)
     ok = True
+    tested = 0
     for n in range(8, 40):
         for g in (0, 1):
             for s in range(0, 5):
                 if 4 * g + s <= 4:
                     for d in range(1, 50):
+                        tested += 1
                         if Fr((n + 1) * d, 2) - s <= 4 * d - 4 + 4 * g:
                             ok = False
-    check("collinear anchors: (n+1)d/2 - s <= 4d - 4 + 4g has no solution with n >= 8, d >= 1, "
-          "4g+s <= 4", ok)
-    # case distinction in the proof of Proposition 5.2: a branch of multiplicity m and class c;
+    check("collinear anchors: (n+1)d/2 - s <= 4d - 4 + 4g has no solution with 8 <= n <= 39, "
+          "1 <= d <= 49, 4g+s <= 4", ok and tested == 32 * 49 * 6,
+          "(%d cases; the general statement is a one-line inequality in the text)" % tested)
+    # case distinction in the proof of the Vojta-Pasten proposition: a branch of multiplicity m and class c;
     # k = number of the lines L_i through its centre (0, 1 or 2); tang = one of them is the tangent.
     # weight w = 2(m-1) + (c if tang else 0); intersection numbers m (not tangent), m+c (tangent).
     # Claim: w >= (sum of intersection numbers)/2 if all of them are even, and
@@ -646,9 +646,9 @@ def check_7():
                     if all(i % 2 == 0 for i in iota):
                         ok &= (2 * w >= sum(iota))
                     ok &= (2 * w >= sum(iota) - 2)
-    check("weights in the proof of Proposition 5.2: w >= (sum iota)/2 for even intersection "
+    check("weights in the proof of the Vojta-Pasten proposition: w >= (sum iota)/2 for even intersection "
           "numbers and w >= (sum iota)/2 - 1 always (m, c <= 24)", ok)
-    # Remark 5.4: seven anchors (alpha, 0) and the line u = 36.  The function of the anchor alpha
+    # seven collinear anchors: seven anchors (alpha, 0) and the line u = 36.  The function of the anchor alpha
     # is l_alpha = u - 2 alpha x + alpha^2 = (36 + alpha^2) - 2 alpha x on that line; as a
     # polynomial in x it is the pair (constant term, coefficient of x).
     def ell(alpha):
@@ -663,7 +663,7 @@ def check_7():
     # three independent square roots, odd order at the three zeros and at infinity:
     # 2g - 2 = 2^3 (0 - 2) + 2^2 * 4 = 0
     ok &= (2 ** 3 * (-2) + 2 ** 2 * (len(zeros) + 1) == 0)
-    check("Remark 5.4: on the line u = 36 the functions of the anchors 36, 18, 12 are (6/alpha)^2 "
+    check("seven collinear anchors: on the line u = 36 the functions of the anchors 36, 18, 12 are (6/alpha)^2 "
           "times those of 1, 2, 3, that of 0 is 36; three distinct zeros %s; genus one"
           % [str(z) for z in zeros], ok)
 
@@ -717,7 +717,7 @@ def peval(a, vals):
 
 
 def check_9():
-    print("[9] Section 10: the size condition for the coordinates r_i (Proposition 10.2)")
+    print("[9] supplement: the size condition for the coordinates r_i (algorithm for rational anchors)")
     rng = random.Random(20261208)
     random.seed(9)
     # variables (S, t1, t2); H = q^2 S^2 - (q t1 - p)^2 - (q t2 - p')^2
@@ -800,7 +800,7 @@ def _sigma(curve, P):
 
 
 def is_adapted(curve, A):
-    """Definition 1.1 of the note"""
+    """the definition of an adapted set"""
     c3, c1, c2, c0 = curve
     pairs = set()
     for P in A:
@@ -829,7 +829,7 @@ def adapted_curves(A):
 
 
 def lemma_6_1_holds(A):
-    """the assertions of Lemma 6.1 for the set A; returns (ok, |G(A)|)"""
+    """the assertions of the lemma on G(A) for the set A; returns (ok, |G(A)|)"""
     G, A = adapted_curves(A)
     lines = [c for c in G if c[0] == 0]
     circles = [c for c in G if c[0] != 0]
@@ -844,16 +844,16 @@ def lemma_6_1_holds(A):
 
 
 def check_10():
-    print("[10] Lemma 6.1 (revision 3): G(A) has at most two elements if |A| >= 8")
+    print("[10] lemma on G(A): G(A) has at most two elements if |A| >= 8")
     h = Fr(1, 2)
     p, q = (Fr(3, 5), Fr(4, 5)), (Fr(5, 13), Fr(12, 13))
     ex1 = [p, (p[0], -p[1]), q, (q[0], -q[1]), (1, 0), (0, 0), (2, 0), (h, 0)]
     G1, _ = adapted_curves(ex1)
-    check("Remark 6.2, first example {p, conj p, q, conj q, 1, 0, 2, 1/2}: G(A) = {real axis, "
+    check("first example of sharpness {p, conj p, q, conj q, 1, 0, 2, 1/2}: G(A) = {real axis, "
           "unit circle}", G1 == {(0, 0, 1, 0), (1, 0, 0, -1)})
     ex2 = [(1, 0), (-1, 0), (2, 0), (-2, 0), (0, 1), (0, -1), (0, 2), (0, -2)]
     G2, _ = adapted_curves(ex2)
-    check("Remark 6.2, second example {+-1, +-2, +-i, +-2i}: G(A) = {the two coordinate axes}",
+    check("second example of sharpness {+-1, +-2, +-i, +-2i}: G(A) = {the two coordinate axes}",
           G2 == {(0, 0, 1, 0), (0, 1, 0, 0)})
     # all 8-point subsets of the 13 lattice points with |x| + |y| <= 2
     pts = [(x, y) for x in range(-2, 3) for y in range(-2, 3) if abs(x) + abs(y) <= 2]
@@ -865,7 +865,7 @@ def check_10():
         hist[g] = hist.get(g, 0) + 1
         total += 1
     check("all %d subsets of eight of the 13 lattice points with |x|+|y| <= 2: the assertions of "
-          "Lemma 6.1 hold" % total, good,
+          "the lemma on G(A) hold" % total, good,
           "(|G(A)| = 0, 1, 2 for %d, %d, %d subsets)" % (hist.get(0, 0), hist.get(1, 0), hist.get(2, 0)))
     # families built to be adapted to two curves
     random.seed(10)
@@ -899,7 +899,7 @@ def check_10():
         n2 += (g == 2)
         tot += 1
     check("%d sets built to be adapted to a line and a circle, to two perpendicular lines, or to "
-          "a circle: the assertions of Lemma 6.1 hold" % tot, good,
+          "a circle: the assertions of the lemma on G(A) hold" % tot, good,
           "(|G(A)| = 2 in %d cases)" % n2)
 
 

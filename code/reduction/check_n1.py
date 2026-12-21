@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-check_n1.py -- exact checks for Lemma 4.15 ((N1) as a linear system), Lemma 4.16(c) (the case
-E2 = i) and the degree of Wr used in Corollary 4.19 of the note (Subsection 4.3, added in
-revision 5).  Python 3 standard library only; all arithmetic is exact (polynomials over Q).
+check_n1.py -- exact checks for Lemma S4.1 ((N1) as a linear system), Lemma S4.2(c) (the case
+E2 = i) and the degree of Wr used in Corollary S4.5 of the supplement (Section S4).  Python 3 standard library only; all arithmetic is exact (polynomials over Q).
 
-Notation of the note: E1 = p + i q, E2 = r + i s, P = t^2 + h1 t + h0 (h1 = eta_1, h0 = eta_0),
+Notation of the supplement: E1 = p + i q, E2 = r + i s, P = t^2 + h1 t + h0 (h1 = eta_1, h0 = eta_0),
 kappa = k1 + i k2, F_oo = P (t - conj E1)(t - conj E2), L = (t - E2)(t - i)^2, F0 = F_oo + kappa L,
 d = Im[(t - conj E1)^2 (t - conj E2)], M = (t - conj E1)(t - E2)(t - i)^2 = M_R + i M_I, and
-(K|c) is the augmented matrix of Lemma 4.15(a) (K is written in a sans-serif font in the note).
+(K|c) is the augmented matrix of Lemma S4.1(a) (K is written in a sans-serif font in the supplement).
 A complex polynomial is a pair (real part, imaginary part) of polynomials over Q in the real
 variables p, q, r, s, h1, h0, k1, k2, t, x, y.  Every check is an identity of polynomials; no
 hypothesis on the variables is used.
@@ -95,7 +94,7 @@ d2 = add(smul(2, q), s)
 d1 = smul(-2, add(add(mul(p, q), mul(p, s)), mul(q, r)))
 d0 = add(mul(sub(mul(p, p), mul(q, q)), s), smul(2, mul(mul(p, q), r)))
 
-print('[1] Lemma 4.15(a): (N1) as a linear system')
+print('[1] Lemma S4.1(a): (N1) as a linear system')
 lhs = cmul(lin(cconj(E1)), F0)
 diff = csub(lhs, cconj(lhs))                       # 2i Im[(t - conj E1) F0]
 imKM = cmul(K, M)[1]
@@ -105,7 +104,7 @@ check('Im(kappa M) = k1 M_I + k2 M_R', sub(imKM, add(mul(k1, MI), mul(k2, MR))) 
 check('d = (2q+s) t^2 - 2(pq+ps+qr) t + (p^2-q^2) s + 2pqr',
       sub(d, add(add(mul(d2, pw(t, 2, NV)), mul(d1, t)), d0)) == {})
 o = ONE
-PRINTED = [  # (K | c) as printed in Lemma 4.15(a); rows t^4..t^0; columns eta_1, eta_0, kappa_1, kappa_2, c
+PRINTED = [  # (K | c) as printed in Lemma S4.1(a); rows t^4..t^0; columns eta_1, eta_0, kappa_1, kappa_2, c
     [{}, {}, {}, o, d2],
     [d2, {}, sub(sub(q, s), smul(2, o)), neg(add(p, r)), d1],
     [d1, d2, add(sub(mul(p, s), mul(q, r)), add(smul(2, p), smul(2, r))),
@@ -128,7 +127,7 @@ def matches(rows):
 check('P d + k1 M_I + k2 M_R has degree <= 4 in t, and its coefficients of t^4..t^0 are '
       'K x + c with the printed matrix (K | c)', matches(PRINTED))
 
-print('[2] Lemma 4.15(b): kappa_2 = -(2q+s), and d is not 0 when q is not 0')
+print('[2] Lemma S4.1(b): kappa_2 = -(2q+s), and d is not 0 when q is not 0')
 check('M is monic of degree 4 (t^4-coefficient of M_R is 1, M_I has degree <= 3)',
       coeff_in(MR, IT, 4) == ONE and deg_in(MR, IT) == 4 and deg_in(MI, IT) <= 3)
 check('the t^4-coefficient of P d + k1 M_I + k2 M_R is k2 + 2q + s',
@@ -139,7 +138,7 @@ check('with s = -2q: d_1 = -2q (r - p)',
 check('with s = -2q and r = p: d_0 = 2 q^3',
       sub(subs(subs(d0, IS, minus2q, NV), IR, p, NV), smul(2, pw(q, 3, NV))) == {})
 
-print('[3] Lemma 4.15(d): the determinant Phi = det(K|c) and its Bezoutian form')
+print('[3] Lemma S4.1(d): the determinant Phi = det(K|c) and its Bezoutian form')
 Phi = det(PRINTED, NV)
 Phi8 = divexact(divexact(Phi, q, NV), s, NV)
 in_pqrs = all(sum(k[4:]) == 0 for k in Phi8)
@@ -186,7 +185,7 @@ for (a, b), c in Bab.items():
     total = add(total, mul(c, mul(mul(pw(neg(d1), a, NV), pw(d0, b, NV)), pw(d2, 3 - a - b, NV))))
 check('Phi = sum B_ab (2(pq+ps+qr))^a ((p^2-q^2)s+2pqr)^b (2q+s)^(3-a-b)', sub(total, Phi) == {})
 
-print('[4] Lemma 4.16(c) and Corollary 4.19: the polynomial Wr = F0\' F_oo - F0 F_oo\'')
+print('[4] Lemma S4.2(c) and Corollary S4.5: the polynomial Wr = F0\' F_oo - F0 F_oo\'')
 W = csub(cmul(cderiv(L), Finf), cmul(L, cderiv(Finf)))          # L' F_oo - L F_oo'
 Wr = csub(cmul(cderiv(F0), Finf), cmul(F0, cderiv(Finf)))
 check("Wr = kappa (L' F_oo - L F_oo')", csub(Wr, cmul(K, W)) == ZERO)
