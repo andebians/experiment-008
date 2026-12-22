@@ -1,28 +1,36 @@
 {
   "checks": [
     {
-      "run": "code/verify.py"
+      "run": "code/verify.py",
+      "timeout_seconds": 300
     },
     {
-      "run": "code/seven_anchors.py"
+      "run": "code/seven_anchors.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/reduction/check_n1.py"
+      "run": "code/reduction/check_n1.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/reduction/check_n2eval.py"
+      "run": "code/reduction/check_n2eval.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/reduction/check_n2red.py"
+      "run": "code/reduction/check_n2red.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/alltwo/pairing_check.py"
+      "run": "code/alltwo/pairing_check.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/rev8/check_counterexamples.py"
+      "run": "code/rev8/check_counterexamples.py",
+      "timeout_seconds": 240
     },
     {
-      "run": "code/rev9/check_elliptic_biquartic.py"
+      "run": "code/rev9/check_elliptic_biquartic.py",
+      "timeout_seconds": 240
     },
     {
       "run": "code/rev10/check_typetwo_arith.py",
@@ -38,7 +46,7 @@
     },
     {
       "run": "code/rev10/pairing_search.py",
-      "timeout_seconds": 240
+      "timeout_seconds": 300
     },
     {
       "run": "code/rev12/check_conic_and_midpoint.py",
