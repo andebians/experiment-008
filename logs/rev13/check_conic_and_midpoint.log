@@ -1,0 +1,22 @@
+[1] conic theorem, 500 random triples with coordinates in Q(sqrt 2)
+  ok    (a) H has an irrational entry in all 500 cases
+  ok    (b) 4 |P|^2 = (v+g)^T H (v+g) in all 500 cases
+  ok    (c) the quadratic part is non-zero in all 500 cases
+[2] the three anchors Q1, Q0, Q2, exact arithmetic in Q(e, i), e^8 - 4 e^4 + 1 = 0
+  ok    Q1 = (-1-i)/(2e), Q0 = -1/(2e), Q2 = (-1+i)/(2e)
+  ok    Q0 is the midpoint of Q1 and Q2
+  ok    2 |Q1-Q0|^2 = 1/(2T), irrational
+  ok    |P-Q1|^2 + |P-Q2|^2 - 2|P-Q0|^2 = 1/(2T) for 50 random P
+[3] similar copies of the seven anchors
+  ok    sqrt 2 = T - 1/T, exp(pi i/4) = (1+i)/sqrt 2
+  ok    |Q1-Q0|^2 = 1/(4T), |X-Q0|^2 = T/4
+  ok    the quotient is T^2 = 2 + sqrt 3, irrational
+[4] normalised anchors and the identities of Remark 4.4
+  ok    sqrt 3 = T^2 - 2, sqrt 2 T = 1 + sqrt 3
+  ok    Q0, Q1, Q2 -> 0, -i, i
+  ok    the four numbers zeta/e have fourth power -1/T^2
+  ok    the other four anchors -> -c + i c, -c - i c, c = (sqrt 3 + 1)/2, (sqrt 3 - 1)/2
+  ok    the difference identities, for 50 random points
+  ok    2 c^2 = 2 + sqrt 3, 2 - sqrt 3
+  ok    at x = -sqrt 3: |x|^2 = 3, |x - i|^2 = 4
+RESULT: all checks passed

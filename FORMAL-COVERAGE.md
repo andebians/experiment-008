@@ -12,14 +12,14 @@ are not derived there; N = not formalised.
 | Lemma M2.2 (trilateration) | K | `eval_polX_polY`, `mem_distSet_iff`, `distSet_cutOut`, `distVec_injective` | - |
 | Irreducibility of W_A and X_A (Section M2) | K | `surfIdeal_isPrime`, `vanishingIdeal_distSurface`, `vanishingIdeal_distSet_isPrime`, `finrank_intermediateField_adjoin_sqrt` | that X_A is closed only for three non-collinear anchors |
 | Proposition M2.3 (general type) | N | - | canonical divisors |
-| Lemma M3.1 (Riemann-Hurwitz for the cover) | N | only the arithmetic step `genus_le_one_iff` | Kummer theory at places, Riemann-Hurwitz |
+| Lemma M3.1 (Riemann-Hurwitz for the cover) | N | only the arithmetic step `genus_le_one_iff`, which assumes k >= 1 and the Riemann-Hurwitz identity | Kummer theory at places, Riemann-Hurwitz; the trivial extension k = 0 is treated in the text |
 | Lemmas M3.2, M3.3 | C | `FibreData.parity_z`, `FibreData.ramification_z` | that a curve gives a `FibreData` |
 | Lemma M3.4 | hypothesis | its assertions on the multiplicities are fields of `FibreData` | intersection theory |
 | Proposition M3.5(i), (iii) | C | `FibreData.seven_bidegree` for seven anchors | as for M3.2; the general range of (i) is not stated |
 | Proposition M3.5(ii) | C | `FibreData.bidegree_one_of_le` | as for M3.2, and the inequality of Lemma M3.1 |
 | Lemma M3.6; Proposition M3.7(i)-(iii), count in (iv) | K | `moebius_classification`, `three_fixes_of_oddSet`, `oddSet_toMob_encard_le_four_iff`, `six_le_oddSet_toMob_encard` | - |
 | Theorem M1.2(a) | N | - | no definition of the geometric genus in Mathlib at this commit |
-| Theorem M1.2(b) | N | only the final inequality for eight anchors, `no_curve_collinear` | the geometric proof |
+| Theorem M1.2(b) | N | only the final inequality for eight anchors, `no_curve_collinear` | the geometric proof with the dual curve |
 | Theorem M1.3, Example M4.1, Lemma M4.3 | N | - | (b) is elementary and could be formalised |
 | Theorem M1.5(a) | N | - | elementary, could be formalised |
 | Theorems M1.4, M1.5(b), Corollary M1.6 | N | - | Faltings's theorem |

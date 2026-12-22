@@ -41,13 +41,13 @@
 Point Sets}
 \author{Andreas Bernhard}
 \address{Independent Researcher}
-\date{21 December 2026 (revision 12)}
+\date{22 December 2026 (revision 13)}
 
 \begin{abstract}
 For a finite set $A$ of points of the plane, called anchors, let $B(A)$ be the set of points at
-rational distance from every anchor.  No condition is imposed on the distances inside $A$.  The
-distance vectors of the points of $B(A)$ are rational points of an algebraic surface, the distance
-surface of $A$.  For at least eight anchors that are not collinear we prove that the irreducible
+rational distance from every anchor.  No condition is imposed on the distances inside $A$.  If $A$ has at
+least two points, the distance vectors of the points of $B(A)$ are rational points of an algebraic
+surface, the distance surface of $A$.  For at least eight anchors that are not collinear we prove that the irreducible
 curves of geometric genus at most one on this surface are exactly the curves over certain lines and
 circles: the lines that contain all anchors except at most two pairs of mirror images, and the
 circles that contain all anchors except at most the centre and one pair of inverse points.  An
@@ -788,19 +788,21 @@ $B(A_\star)\subseteq B(\{Q_0,Q_1,Q_2\})$.
 \end{proof}
 
 \begin{remark}[Similar copies]\label{rem:similar}
-The emptiness of $B(A_\star)$ depends on the scale, but no similar copy of $A_\star$ carries more than
-finitely many points outside the lines and circles of Definition~\ref{def:adapted}.  The number
-$u=e^{\pi\mathrm i/4}/e$ satisfies $u^4=-1/T^2=-U^2$, so it is one of the $e_k$; let
-$X=1/(u-e)$ be the corresponding anchor.  From $|M(p)-M(q)|=|p-q|/(|p-e|\,|q-e|)$ for
-$M(x)=1/(x-e)$ and $|u\pm e|^2=T+U\pm2\cos\tfrac\pi4=\sqrt6\pm\sqrt2$ we get
-\[
-|X-Q_0|^2=\frac{\sqrt6+\sqrt2}{(\sqrt6-\sqrt2)\,4T}=\frac{2T}{2U\cdot4T}=\frac T4,\qquad
-|Q_1-Q_0|^2=\frac1{4T},
-\]
-so the quotient of these two squared distances is $T^2=2+\sqrt3$.  Hence every similar copy $A'$ of
-$A_\star$ has an irrational squared distance, and Theorem~\ref{thm:irrational} applies to it: $B(A')$
-lies on the zero set of a polynomial of degree two and has only finitely many points off the lines
-and circles of $\cG(A')$.
+Every similar copy $A'$ of $A_\star$ also has $B(A')=\emptyset$, although the squared distance in
+Lemma~\ref{lem:midpoint} may become rational for a suitable scale.  To see this, apply $x\mapsto1+2ex$ to the
+seven anchors.  The anchor $1/(u-e)$ goes to $(u+e)/(u-e)$, so $Q_0$, $Q_1$, $Q_2$ go to $0$, $-\mathrm i$,
+$\mathrm i$.  The four roots $u=\zeta/e$ with $\zeta^4=-1$ satisfy $u^4=-1/T^2=-U^2$, so they are among the $e_k$.  From
+$T^2=2+\sqrt3$ and $\sqrt2\,T=1+\sqrt3$ one finds that the values $(\zeta+T)/(\zeta-T)$ are
+$-c\pm\mathrm ic$ with $c\in\{c_+,c_-\}$, $c_\pm=(\sqrt3\pm1)/2$.
+
+Suppose that $B(A')\ne\emptyset$.  Then there are a real number $s>0$ and a point $p=x+\mathrm iy$ such that
+$s|p-a|\in\Q$ for each of the seven points $a$ just listed.  By~\eqref{eq:midpoint},
+$2s^2=s^2|p-\mathrm i|^2+s^2|p+\mathrm i|^2-2s^2|p|^2$ is rational; so all $|p-a|^2$ are rational.  The
+differences $|p+\mathrm i|^2-|p-\mathrm i|^2=4y$ and $|p+c+\mathrm ic|^2-|p+c-\mathrm ic|^2=4cy$ are rational and
+$c_+$ is irrational, hence $y=0$.  Now $x^2=|p|^2\in\Q$ and $|p+c_\pm+\mathrm ic_\pm|^2=x^2+2c_\pm x+2c_\pm^2$ with
+$2c_\pm^2=2\pm\sqrt3$, so $(\sqrt3+1)x+\sqrt3$ and $(\sqrt3-1)x-\sqrt3$ are rational.  Their difference gives
+$x+\sqrt3\in\Q$ and their sum gives $\sqrt3\,x\in\Q$; so $x=-\sqrt3$.  Then $s|p|=\sqrt3\,s$ and
+$s|p-\mathrm i|=2s$ are both rational, which is impossible.
 \end{remark}
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
@@ -1164,8 +1166,8 @@ definition of $S$.
 
 Only curves of bidegree at most $(2,2)$ occur in this proof, so the curves of bidegree $(4,4)$ of
 Section~\ref{sec:sharp} play no role, and the finer analysis of seven anchors in the supplement is
-not used.  For the anchors to which Theorem~\ref{thm:irrational} does not apply, all squared mutual
-distances are rational.
+not used.  If $A$ is not contained in a line and Theorem~\ref{thm:irrational} does not apply
+to it, then all squared mutual distances are rational.
 
 \begin{proof}[Proof of Corollary~\ref{cor:two-uncond}, case~\textup{(ii)}]
 Choose a finite set $A_0\subseteq A$, not contained in a line, that contains $a$ and $a'$.  Then
@@ -1452,8 +1454,9 @@ and circles was not found.
 \emph{Mirror images and inverse points.}  The exceptional positions of Definition~\ref{def:adapted} are
 visible in earlier arguments.  In~\cite{SdZ} and in \cite[Lemma~3.2]{ABT} three points off a line, no two
 of them mirror images, are used to produce a curve of genus at least two, and \cite[Lemma~4.3]{GIP}
-proves the irreducibility of lifts of a line or circle under the condition that no two of the chosen
-points are mirror images, respectively inverse to each other, and none is the centre.  These arguments
+proves the irreducibility of lifts of a line or circle through the origin under the conditions that the
+chosen points do not lie on it, that no two of them are mirror images, respectively inverse to each other,
+and that none is the centre.  These arguments
 use points with rational coordinates or an inversion centred at a point of the set.  Neither is available for two sets, since an inversion
 centred at a point of one set does not preserve the rationality of the distances between the sets.
 Theorem~\ref{thm:uncond}(a) was not found in this form.  Corollary~\ref{cor:two-uncond} under
@@ -1541,13 +1544,13 @@ geometric hypothesis: for $n\ge7$ distinct complex numbers $a_i$ and a Möbius t
 $\Sigma$ defined by the functions $(z-a_i)(M(z)-\bar a_i)$ has at most four elements if and only if
 $M=M_\Gamma$ for a line or circle to which $\{a_i\}$ is adapted.  The checked declarations depend only on
 the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.  The package was built and
-checked in full for this revision on 21~December 2026, with the Mathlib files taken from its build cache; the log is in the
+checked in full for revision~12 on 21~December 2026, with the Mathlib files taken from its build cache; the log is in the
 repository.  Its Lean sources are unchanged since 12~December 2026.  The complete coverage tables, including the
 modules that belong to the supplement, are given there.
 
 \subsection{Programs}
 The repository lists thirteen Python programs that use only the standard library.  They were all run for
-this revision, and the output is in \lean{logs/rev12/}.  Those that concern this paper are named in
+this revision, and the output is in \lean{logs/rev13/}.  Those that concern this paper are named in
 Table~\ref{tab:evidence}; the others belong to the supplement.  Their output states the ranges that are
 tested.  They check identities, examples and
 finite ranges.  No proof in this paper depends on them; in the supplement, two proofs
@@ -1583,7 +1586,7 @@ natural first targets.
 
 \section*{Use of AI}
 The mathematics, the programs, the Lean files and the text were produced by AI systems: Claude
-(Anthropic, several models) for revisions~1 to~10 and for the present revision~12, and Codex (OpenAI) for revision~11.
+(Anthropic, several models) for revisions~1 to~10 and for revisions~12 and~13, and Codex (OpenAI) for revision~11.
 The task was set by the author, who handed over an earlier AI session with the idea of a
 two-set version of the Erdős--Ulam problem and a sketch for ten anchors.  The curve of
 Example~\ref{ex:typetwo} was proposed by an automated review of an earlier version on certXiv, and the
@@ -1615,7 +1618,6 @@ points in the plane}, Geom. Dedicata \textbf{219} (2025), Paper No.~59.
 
 \bibitem{F} G.~Faltings, \emph{Endlichkeitssätze für abelsche Varietäten über
 Zahlkörpern}, Invent. Math. \textbf{73} (1983), 349--366; Erratum, ibid. \textbf{75} (1984), 381.
-\href{https://doi.org/10.1007/BF01388432}{doi:10.1007/BF01388432}.
 
 \bibitem{GF} N.~Garcia-Fritz, \emph{Curves of low genus on surfaces and applications to
 Diophantine problems}, PhD thesis, Queen's University, 2015.  Not consulted; cited

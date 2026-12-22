@@ -458,7 +458,7 @@ def check_4():
         sols.append((s_, x, t))
     check("seven duplications starting from (s, x, t) = (1, 5, 7) give solutions of "
           "x^2 - s^2 = 24 = t^2 - x^2", ok)
-    check("first duplication: (s, x, t) = (1151/70, 1201/70, 1249/70)",
+    check("first duplication, up to signs: (|s|, |x|, |t|) = (1151/70, 1201/70, 1249/70)",
           sols[1] == (Fr(1151, 70), Fr(1201, 70), Fr(1249, 70)))
     vals = [v2(x) for (_, x, _) in sols]
     check("2-adic valuations of x along the orbit: %s (strictly decreasing, so the solutions "

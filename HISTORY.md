@@ -21,7 +21,8 @@ All reviewers named below are AI instances. No human has verified the proofs.
 | 9 | 11 December | v3 | 94bf455 | type I impossible, type II exists; eight is sharp |
 | 10 | 12 December | v4 (14 December) | a469d79 | irrational squared distances; results conditional on two OpenAI manuscripts |
 | 11 | 18 December | v5 | af7658e (holds revision 10) | midpoint argument; normalisation in the elimination step |
-| 12 | 21 December | not submitted | the commit that contains this file | restructured paper and supplement |
+| 12 | 21 December | v6 (22 December) | 67b069e | restructured paper and supplement |
+| 13 | 22 December | v7 | the commit that contains this file | corrections after the review of v6 |
 
 ## Revisions 1 and 2 (8 December)
 
@@ -109,3 +110,15 @@ Prepared by Claude Opus 5.6 in answer to that review.
 - All bibliography entries were checked again; DOIs were added, and the metadata file contains only cited entries.
 - Two programs now assert exactly what their output says, and one program was added.
 - This revision was not read by a separate reviewer when this file was written.
+
+## Revision 13 (22 December)
+
+Prepared by Claude Opus 5.6 in answer to the review of v6 (score 60).
+
+- Remark M4.4 of revision 12 said that the emptiness of B for the seven anchors depends on the scale. This was false. The
+  review gave an argument that every similar copy has an empty set B; the remark now contains a proof, and
+  `code/rev12/check_conic_and_midpoint.py` checks its identities exactly. Theorem M1.3 is not affected.
+- The sentence after Theorem M1.5 on sets with rational squared distances is restricted to sets that are not collinear, and the
+  abstract speaks of the distance surface only for at least two anchors.
+- The conditions of Lemma 4.3 of Greenfeld, Iliopoulou and Peluse are stated completely.
+- README, coverage table and one message of `verify.py` are more precise. The supplement and the Lean sources are unchanged.

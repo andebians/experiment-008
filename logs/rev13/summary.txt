@@ -1,0 +1,14 @@
+Python 3.15.2
+code/verify.py  exit 0  6 s  | 39 checks, 0 failed
+code/seven_anchors.py  exit 0  0 s  | checks passed: 43, failed: 0
+code/reduction/check_n1.py  exit 0  0 s  | all checks passed (16/16)
+code/reduction/check_n2eval.py  exit 0  0 s  | all checks passed (7/7)
+code/reduction/check_n2red.py  exit 0  1 s  | all checks passed (10/10)
+code/alltwo/pairing_check.py  exit 0  0 s  | RESULT: as expected
+code/rev8/check_counterexamples.py  exit 0  0 s  | RESULT: all checks as expected
+code/rev9/check_elliptic_biquartic.py  exit 0  1 s  | RESULT: all checks passed
+code/rev10/check_typetwo_arith.py  exit 0  0 s  | OK: B(A) is empty for the seven anchors of the sharpness example
+code/rev10/check_typetwo_subsets.py  exit 0  1 s  | OK: subset table matches
+code/rev10/check_pairing44.py  exit 0  0 s  | OK: pairing checks match
+code/rev12/check_conic_and_midpoint.py  exit 0  1 s  | RESULT: all checks passed
+code/rev10/pairing_search.py  exit 0  20 s  | OK: all 295 configurations have kernel dimension 1
