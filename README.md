@@ -37,8 +37,8 @@ Python 3 (standard library only; used here: 3.15.2). From the repository root:
 ./run_checks.sh /tmp/rev12-logs     # all thirteen programs, about one minute
 ```
 
-Without an argument the script overwrites `logs/rev12/`. The programs are those of [certxiv.json](certxiv.json); each
-exits with status 0 only if all its checks pass.
+Without an argument the script overwrites `logs/rev12/`. The programs are the twelve of [certxiv.json](certxiv.json),
+the largest number that certXiv replays, and the random sample `pairing_search.py`; each exits with status 0 only if all its checks pass.
 
 | Command | Expected last line | Concerns |
 | --- | --- | --- |

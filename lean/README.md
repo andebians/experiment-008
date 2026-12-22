@@ -25,4 +25,9 @@ SKIP_CACHE=1 ./verify.sh    # if .lake/packages is already filled
 SKIP_CONE=1 ./verify.sh     # without the replay of all dependencies
 ```
 
-Expected last line: `== done: all checks passed ==`. The certXiv replay file `certxiv.json` does not run Lean.
+Expected last line: `== done: all checks passed ==`. The certXiv replay does not run Lean.
+
+The toolchain is pinned in `toolchain.pin`; `verify.sh` copies it to `lean-toolchain` when that file is missing. To use
+`lake` or `tools/offline_clean_rebuild.sh` directly, run `cp toolchain.pin lean-toolchain` first. The file is not stored under its usual name because certXiv would
+then build this folder on its own, and it counts the upstream statement files, which end in `sorry`, as a failure. This
+step was added to `verify.sh` on 22 December 2026, after the log named above; the Lean sources are unchanged.

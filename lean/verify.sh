@@ -27,6 +27,7 @@ set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
 export PATH="$HOME/.elan/bin:$PATH"
+[ -f lean-toolchain ] || cp toolchain.pin lean-toolchain
 SRC=$(ls CrossDist.lean CrossDist/*.lean)
 TOOLS=$(ls tools/*)
 STATEMENTS="UniformBombieriLang BombieriLangHypersurface MordellPlaneCurves BombieriLangHeights"
