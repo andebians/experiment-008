@@ -41,7 +41,7 @@
 Point Sets}
 \author{Andreas Bernhard}
 \address{Independent Researcher}
-\date{22 December 2026 (revision 13)}
+\date{22 December 2026 (revision 14)}
 
 \begin{abstract}
 For a finite set $A$ of points of the plane, called anchors, let $B(A)$ be the set of points at
@@ -983,9 +983,12 @@ $\ell_{(1)},\ell_{(2)},\ell_{(3)}$, three linear functions of $x$ with different
 which one of them has odd order are these three zeros and the point at infinity.  As in
 Lemma~\ref{lem:RH}(i), with $k=3$ and four points of odd order, $Z$ has genus one, and $Z$ is
 not a line.  The reason is that the distances from a point of a circle to two points that are
-inverse in the circle have a constant ratio, here $6/\alpha$.  For a related phenomenon, square values
-of quadratic polynomials at consecutive integers, where seven and eight behave differently as well,
-see González-Jiménez and Xarles~\cite[Theorem~1]{GJX}.
+inverse in the circle have a constant ratio, here $6/\alpha$.  A related phenomenon is known for
+square values of quadratic polynomials $f$ with integer coefficients that are not squares: such $f$ with square values at $N$
+consecutive integers $r,\dots,r+N-1$ that lie symmetrically about the axis of~$f$, that is, with
+$f(r)=f(r+N-1)$, exist for $N\le6$ and $N=8$, but not for $N=7$ or $N\ge9$ (González-Jiménez and
+Xarles~\cite[Theorem~1]{GJX}).  The symmetry is essential: a symmetric block of eight integers contains seven
+consecutive ones, which are not symmetric about the axis.
 \end{remark}
 
 \section{Finiteness of points at rational distance}\label{sec:proofs}
@@ -1502,7 +1505,7 @@ Statement & Lean & Computation\\
 Lemma~\ref{lem:tri}; irreducibility of $W_A$, $X_A$ & Lean: \lean{eval\_polX\_polY},
 \lean{distVec\_injective}, \lean{surfIdeal\_isPrime}, \lean{vanishingIdeal\_distSet\_isPrime} &
 \lean{verify.py} (identities)\\
-Lemma~\ref{lem:RH} & only the last equivalence of~(i): \lean{genus\_le\_one\_iff} & --\\
+Lemma~\ref{lem:RH} & only the last equivalence of~(i), for $k\ge1$ and with the Riemann--Hurwitz identity as hypothesis: \lean{genus\_le\_one\_iff} & --\\
 Lemmas~\ref{lem:parity}, \ref{lem:ram}; Proposition~\ref{prop:bidegree} & Lean, from hypotheses
 (\lean{FibreData}): \lean{FibreData.parity\_z}, \lean{FibreData.ramification\_z},
 \lean{FibreData.bidegree\_one\_of\_le}, \lean{FibreData.seven\_bidegree} & \lean{verify.py},
@@ -1550,7 +1553,7 @@ modules that belong to the supplement, are given there.
 
 \subsection{Programs}
 The repository lists thirteen Python programs that use only the standard library.  They were all run for
-this revision, and the output is in \lean{logs/rev13/}.  Those that concern this paper are named in
+revision~13 and are unchanged since; the output is in \lean{logs/rev13/}.  Those that concern this paper are named in
 Table~\ref{tab:evidence}; the others belong to the supplement.  Their output states the ranges that are
 tested.  They check identities, examples and
 finite ranges.  No proof in this paper depends on them; in the supplement, two proofs
@@ -1586,7 +1589,7 @@ natural first targets.
 
 \section*{Use of AI}
 The mathematics, the programs, the Lean files and the text were produced by AI systems: Claude
-(Anthropic, several models) for revisions~1 to~10 and for revisions~12 and~13, and Codex (OpenAI) for revision~11.
+(Anthropic, several models) for revisions~1 to~10 and for revisions~12 to~14, and Codex (OpenAI) for revision~11.
 The task was set by the author, who handed over an earlier AI session with the idea of a
 two-set version of the Erdős--Ulam problem and a sketch for ten anchors.  The curve of
 Example~\ref{ex:typetwo} was proposed by an automated review of an earlier version on certXiv, and the

@@ -1,6 +1,6 @@
 # Rational Distances Between Two Planar Point Sets
 
-Experiment 008, **revision 13** (22 December 2026). This repository holds the paper, a supplement, a Lean package, the
+Experiment 008, **revision 14** (22 December 2026). This repository holds the paper, a supplement, a Lean package, the
 programs and their output. The supplement is that of revision 12; the Lean package and some logs are older and are marked so.
 
 - Paper (25 pages): [note.pdf](note.pdf), [note.tex](note.tex)
@@ -21,10 +21,10 @@ anchor. The lines and circles to which A is *adapted* contain all anchors except
 | --- | --- | --- |
 | Theorem 1.2: for at least eight anchors, classification of the curves of genus at most one on the distance surface | none; (b), collinear anchors, is known | written proof; parts of the counting and the Möbius classification in Lean |
 | Theorem 1.3: seven explicit anchors with a further curve of genus one, and B(A) empty for them | none | written proof; exact programs |
-| Theorem 1.4: finitely many points of B(A) on every curve off the adapted lines and circles | none (uses Faltings) | written proof |
+| Theorem 1.4: (a) for A not collinear, a line or circle with infinitely many points of B(A) is adapted to A; (b) for at least eight anchors, every real algebraic curve contains only finitely many points of B(A) off the adapted lines and circles | none (uses Faltings) | written proof |
 | Theorem 1.5: if A is not collinear and some squared distance in A is irrational, all points lie on the zero set of one real polynomial of degree two; for at least seven anchors, finiteness off the adapted lines and circles | none ((b) uses Faltings) | written proof; exact tests on examples |
 | Corollary 1.6: two infinite sets A, B at rational distances lie on one line or circle up to a bounded number of points | infinitely many points of B lie on the zero set of a non-zero real polynomial, or A is not collinear and has an irrational squared distance (uses Faltings) | written proof |
-| Theorem 1.7: finiteness for at least eight anchors | Bombieri-Lang conjecture for surfaces | written proof |
+| Theorem 1.7: for at least eight anchors, all but finitely many points of B(A) lie on the adapted lines and circles | Bombieri-Lang conjecture for surfaces | written proof |
 | Supplement: seven anchors in detail, uniform and effective bounds, results from abc and Vojta statements | stated in each theorem | written proofs; two with a finite exact computation |
 
 **No theorem of the paper is verified in Lean as stated.** The programs check identities, examples and finite ranges.
@@ -57,7 +57,7 @@ the largest number that certXiv replays, and the random sample `pairing_search.p
 | `python3 code/rev12/check_conic_and_midpoint.py` | `RESULT: all checks passed` | Theorems 1.3(b), 1.5(a), Remark 4.4 |
 
 "S" refers to the supplement. The directories `rev8` to `rev12` name the revision in which a program was added.
-The output of the run for this revision is in [logs/rev13/](logs/rev13/); the other files in `logs/` are historical
+The programs are unchanged since revision 13; their output is in [logs/rev13/](logs/rev13/); the other files in `logs/` are historical
 ([logs/README.md](logs/README.md)). Two floating-point programs, `code/four_four_search.py` and
 `code/exclusion/pair_cubic_check.py`, are not part of the checks; no proof uses them.
 
@@ -76,7 +76,8 @@ December 2026, for revision 12; its sources are unchanged since 12 December 2026
 | v4 | 10 | a469d79 (twelve Python checks replayed by certXiv: TCB-2, computations only) |
 | v5 | 11 | af7658e (its README and note were those of revision 10) |
 | v6 | 12 | 67b069e (twelve Python checks replayed by certXiv: TCB-2, computations only) |
-| v7 | 13 | this state of the repository; not replayed by certXiv when this was written |
+| v7 | 13 | 5559b11 (twelve Python checks replayed by certXiv: TCB-2, computations only) |
+| v8 | 14 | this state of the repository; not replayed by certXiv when this was written |
 
 A replay concerns only the commit it names. Record: <https://certxiv.org/abs/certxiv:2612.00060>.
 Research archive with the audits of revisions 1 to 10: <https://github.com/andebians/math-experiments>.

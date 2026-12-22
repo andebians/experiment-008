@@ -22,7 +22,8 @@ All reviewers named below are AI instances. No human has verified the proofs.
 | 10 | 12 December | v4 (14 December) | a469d79 | irrational squared distances; results conditional on two OpenAI manuscripts |
 | 11 | 18 December | v5 | af7658e (holds revision 10) | midpoint argument; normalisation in the elimination step |
 | 12 | 21 December | v6 (22 December) | 67b069e | restructured paper and supplement |
-| 13 | 22 December | v7 | the commit that contains this file | corrections after the review of v6 |
+| 13 | 22 December | v7 | 5559b11 | corrections after the review of v6 |
+| 14 | 22 December | v8 | the commit that contains this file | symmetry condition in Remark M5.4 |
 
 ## Revisions 1 and 2 (8 December)
 
@@ -122,3 +123,12 @@ Prepared by Claude Opus 5.6 in answer to the review of v6 (score 60).
   abstract speaks of the distance surface only for at least two anchors.
 - The conditions of Lemma 4.3 of Greenfeld, Iliopoulou and Peluse are stated completely.
 - README, coverage table and one message of `verify.py` are more precise. The supplement and the Lean sources are unchanged.
+
+## Revision 14 (22 December)
+
+Prepared by Claude Opus 5.6 in answer to the review of v7 (score 75).
+
+- Remark M5.4 cites the theorem of González-Jiménez and Xarles with its symmetry condition again. Revision 8 had corrected this
+  statement, and the shortening of revision 12 had lost the condition. No proof uses the remark.
+- The evidence table states the hypotheses of `genus_le_one_iff`; the README describes Theorems M1.4 and M1.7 completely.
+- Programs, supplement and Lean sources are unchanged.
